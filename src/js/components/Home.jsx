@@ -7,10 +7,10 @@ const Home = () => {
 	const [segundos, setSegundos] = useState(0)
 	const [intervalId, setIntervalId] = useState()
 	const [inputData, setInputData] = useState()
-	useEffect(() => {
-		funcIntervalo();
 
-		return () => clearInterval(intervalId)
+	useEffect(() => {
+		const idIntervalo= funcIntervalo();
+		return () => clearInterval(idIntervalo)
 	}, [])
 
 
@@ -20,6 +20,8 @@ const Home = () => {
 			setSegundos(prevSegundos => prevSegundos + 1)
 		}, 1000);
 		setIntervalId(intervalo)
+
+		return intervalo;
 	}
 
 	const cuentaAtras= ()=>{
